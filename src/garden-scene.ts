@@ -197,6 +197,106 @@ export function drawGroundGarden(
   }
 }
 
+/**
+ * The summoned collectors take a different form in each era: a softly glowing
+ * ground-spirit on the asteroid, a winged sky-bird among the clouds, and a
+ * ringed cosmic being out in the void. Drawn by interpolating between forms
+ * with the continuous era value so it morphs gracefully across transitions.
+ */
+function drawCollector(
+  ctx: CanvasRenderingContext2D,
+  sp: GardenSpirit,
+  t: number,
+  eraU: number,
+): void {
+  const x = sp.x;
+  const y = sp.y + Math.sin(t * 0.004 + sp.phase) * 2;
+  const heading = Math.atan2(sp.vy, sp.vx);
+
+  // trail
+  for (const pt of sp.trail) {
+    ctx.globalAlpha = pt.life * 0.45;
+    ctx.fillStyle = "#cfeaff";
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 2.6 * pt.life, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.globalCompositeOperation = "screen";
+
+  if (eraU < 1.6) {
+    // Era 1 — ground spirit: a teardrop of green-white light
+    const core = "#dfffe8";
+    const glow = "#7ee8b0";
+    const aura = ctx.createRadialGradient(0, 0, 0, 0, 0, 18);
+    aura.addColorStop(0, core);
+    aura.addColorStop(0.4, glow + "88");
+    aura.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 13, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = core;
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 4.5, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (eraU < 2.6) {
+    // Era 2 — sky bird: a luminous body with two flapping wings
+    const flap = Math.sin(t * 0.012 + sp.phase) * 0.7;
+    ctx.rotate(heading);
+    const glow = "#fff0d8";
+    ctx.shadowColor = "#ffe9a8";
+    ctx.shadowBlur = 12;
+    ctx.strokeStyle = glow;
+    ctx.lineWidth = 2.4;
+    // wings
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-6, side * (5 + flap * 4), -13, side * (2 + flap * 6));
+      ctx.stroke();
+    }
+    // body
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 5, 2.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  } else {
+    // Era 3 — cosmic being: a bright core with an orbiting ring of sparks
+    const glow = "#d8c8ff";
+    const aura = ctx.createRadialGradient(0, 0, 0, 0, 0, 20);
+    aura.addColorStop(0, "#ffffff");
+    aura.addColorStop(0.35, glow + "99");
+    aura.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.rotate(t * 0.003 + sp.phase);
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2;
+      ctx.fillStyle = "rgba(216,200,255,0.9)";
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * 8, Math.sin(a) * 5, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 function drawOriSpirit(
   ctx: CanvasRenderingContext2D,
   sp: GardenSpirit,
@@ -340,8 +440,11 @@ export class GardenScene {
     }
   }
 
-  draw(ctx: CanvasRenderingContext2D, t: number): void {
-    for (const sp of this.spirits) drawOriSpirit(ctx, sp, t);
+  draw(ctx: CanvasRenderingContext2D, t: number, eraU = 1): void {
+    for (const sp of this.spirits) {
+      if (sp.kind === "attendant") drawCollector(ctx, sp, t, eraU);
+      else drawOriSpirit(ctx, sp, t);
+    }
   }
 
   reset(): void {

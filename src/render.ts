@@ -3,8 +3,9 @@
 
 import type { BiomeDef, ConstellationId, Derived, GameState } from "./types";
 import { LivingTree } from "./tree";
-import { growthPointsFor, petalVisualKind } from "./engine";
+import { growthPointsFor, petalVisualKind, eraFloat } from "./engine";
 import { GardenScene, drawGroundGarden, type SpiritCollectEvent } from "./garden-scene";
+import { drawEraBackdrop, domeAlphaForEra } from "./era-scene";
 import domeUrl from "./assets/terrarium_dome.png";
 import nebulaUrl from "./assets/nebula_bg.jpg";
 import orbVerdantUrl from "./assets/orb_verdant.png";
@@ -554,6 +555,8 @@ export class SeedView {
   private petalSpawnAcc = 0;
   private gardenScene = new GardenScene();
   private clickPulse = 0;
+  /** Continuous era value (1..3) from the last frame, for dome fade + theming. */
+  private lastEraU = 1;
   private lastDome = { w: 800, top: 40 };
   /** Which seed is on stage: the Hearth Worldseed or the Veiled Bloom. */
   activeSeed: ConstellationId = "hearth";
@@ -706,23 +709,65 @@ export class SeedView {
   }
 
   private drawPetals(ctx: CanvasRenderingContext2D): void {
+    const era = this.lastEraU;
     for (const p of this.petals) {
       const c = PETAL_COLORS[p.kind];
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-      ctx.fillStyle = c.fill;
-      ctx.shadowColor = c.edge;
-      ctx.shadowBlur = 9;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = c.edge + "99";
-      ctx.beginPath();
-      ctx.ellipse(-p.size * 0.32, 0, p.size * 0.38, p.size * 0.22, -0.35, 0, Math.PI * 2);
-      ctx.fill();
+      if (era >= 2.6) {
+        // Era 3 — a tiny star-fruit / mini galaxy
+        ctx.globalCompositeOperation = "screen";
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.4);
+        g.addColorStop(0, "#ffffff");
+        g.addColorStop(0.4, c.fill);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.shadowColor = c.edge;
+        ctx.shadowBlur = 12;
+        for (let i = 0; i < 4; i++) {
+          const a = (i / 4) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.ellipse(Math.cos(a) * p.size, Math.sin(a) * p.size, p.size * 0.5, p.size * 0.18, a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (era >= 1.6) {
+        // Era 2 — a round sky-fruit with a little leaf
+        ctx.fillStyle = c.fill;
+        ctx.shadowColor = c.edge;
+        ctx.shadowBlur = 9;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#9fe8b5";
+        ctx.beginPath();
+        ctx.ellipse(p.size * 0.4, -p.size * 0.9, p.size * 0.4, p.size * 0.2, -0.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.beginPath();
+        ctx.arc(-p.size * 0.3, -p.size * 0.3, p.size * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Era 1 — a glowing seed-pod (teardrop)
+        ctx.fillStyle = c.fill;
+        ctx.shadowColor = c.edge;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size * 0.62, p.size, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = c.edge + "aa";
+        ctx.beginPath();
+        ctx.ellipse(0, p.size * 0.34, p.size * 0.34, p.size * 0.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = "source-over";
   }
 
   draw(t: number, s: GameState, d: Derived, dt: number): void {
@@ -742,8 +787,15 @@ export class SeedView {
     // ambient accent: warm gold (Hearth), silver-violet (Veil), white-gold dawn (Crown)
     const ACC = crownMode ? "255,224,160" : veilMode ? "183,168,255" : "232,197,116";
 
-    // --- painted nebula backdrop, cover-fit with a slow drift ---
-    if (ready(NEBULA_IMG)) {
+    // --- backdrop: the Hearth journey crossfades through the three Eras
+    // (asteroid → sky → space); the Veil/Crown keep their painted nebula mood. ---
+    const eraU = eraFloat(s);
+    this.lastEraU = eraU;
+    if (!veilMode && !crownMode) {
+      const _domeH = Math.min(base * 0.96, h * 0.92);
+      const _groundY = cy - _domeH / 2 + _domeH * 0.66;
+      drawEraBackdrop(ctx, t, eraU, { w, h, cx, groundY: _groundY }, NEBULA_IMG);
+    } else if (ready(NEBULA_IMG)) {
       const iw = NEBULA_IMG.naturalWidth;
       const ih = NEBULA_IMG.naturalHeight;
       const scale = Math.max(w / iw, h / ih) * 1.08;
@@ -969,11 +1021,12 @@ export class SeedView {
       ctx.restore();
     }
 
-    // --- ornate glass dome over the seed ---
-    if (ready(DOME_IMG)) {
+    // --- ornate glass dome over the seed — fades as the tree outgrows it ---
+    const domeA = (veilMode || crownMode) ? 0.9 : 0.9 * domeAlphaForEra(this.lastEraU);
+    if (ready(DOME_IMG) && domeA > 0.02) {
       ctx.save();
       ctx.globalCompositeOperation = "screen";
-      ctx.globalAlpha = 0.9;
+      ctx.globalAlpha = domeA;
       ctx.drawImage(DOME_IMG, cx - domeW / 2, domeTop, domeW, domeH);
       ctx.restore();
     }
@@ -984,7 +1037,7 @@ export class SeedView {
     // ground flora + Ori-style wandering spirits (Growth & Synergy upgrades)
     if (!veilMode && !crownMode) {
       drawGroundGarden(ctx, t, s, gardenBounds);
-      this.gardenScene.draw(ctx, t);
+      this.gardenScene.draw(ctx, t, this.lastEraU);
     }
 
     // sproutlings orbiting the canopy — cute little spirits (Hearth only).

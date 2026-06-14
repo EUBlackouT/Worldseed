@@ -625,9 +625,13 @@ export function getDerived(s: GameState, quirkMode: QuirkMode = "live"): Derived
 
   const petalLv = lvl(s, "petal_drift");
   const petalWellLv = lvl(s, "petal_well");
-  const petalActive = petalLv > 0;
+  // The grown tree always sheds a little fruit on its own; Petal Drift amplifies
+  // the fall and its worth. Baseline keeps the collect-the-fruit loop alive from
+  // the very first sprouting, before any upgrade is bought.
+  const treeGrown = s.lifetime.spark >= 400;
+  const petalActive = petalLv > 0 || treeGrown;
   const petalCatchSpark = petalActive
-    ? Math.max(clickPower * (0.06 + petalLv * 0.04), 8 + petalLv * 4)
+    ? Math.max(clickPower * (0.045 + petalLv * 0.04), 4 + petalLv * 4)
     : 0;
   const petalCatchDew = petalActive && s.biomes.glassreef?.unlocked ? petalWellLv * 0.45 : 0;
   const petalCatchEmber = petalActive && s.biomes.emberclock?.unlocked ? petalWellLv * 0.12 : 0;
@@ -901,6 +905,72 @@ export function gardenCommunionMult(s: GameState): number {
   const lv = lvl(s, "verdant_communion");
   if (lv === 0) return 1;
   return 1 + gardenCommunionKinds(s) * 0.03 * lv;
+}
+
+// ---------------------------------------------------------------------------
+// The Three Eras — the spine of the journey: a bud on an asteroid grows into a
+// sky-tree, and finally into Yggdrasil among the galaxies. Era is permanent
+// (driven by lifetime Spark) so it never regresses on Ascension.
+// ---------------------------------------------------------------------------
+
+export type WorldEra = 1 | 2 | 3;
+
+/** Lifetime-Spark thresholds where the world ascends to the next era. */
+export const ERA_AT: Record<2 | 3, number> = { 2: 250_000, 3: 50_000_000 };
+
+export interface EraInfo {
+  era: WorldEra;
+  key: "asteroid" | "skyreach" | "yggdrasil";
+  name: string;
+  tagline: string;
+}
+
+export const ERA_INFO: Record<WorldEra, EraInfo> = {
+  1: { era: 1, key: "asteroid", name: "Asteroid Bud", tagline: "A seed clings to a drifting stone, drinking its ores." },
+  2: { era: 2, key: "skyreach", name: "Skyreach", tagline: "The tree has risen into open sky, its boughs combing the winds." },
+  3: { era: 3, key: "yggdrasil", name: "Yggdrasil", tagline: "A world-tree spans the void; its fruit are galaxies." },
+};
+
+let devEraOverride: number | null = null;
+try {
+  const p = new URLSearchParams(location.search);
+  if (p.has("dev") && p.has("era")) devEraOverride = Number(p.get("era"));
+} catch {
+  /* non-browser context */
+}
+
+/** The current era (1/2/3), permanent across runs. */
+export function worldEra(s: GameState): WorldEra {
+  if (devEraOverride === 1 || devEraOverride === 2 || devEraOverride === 3) return devEraOverride;
+  const lt = s.lifetime.spark;
+  if (lt >= ERA_AT[3]) return 3;
+  if (lt >= ERA_AT[2]) return 2;
+  return 1;
+}
+
+/**
+ * A continuous era value in [1, 3] for smooth visual blending between
+ * environments. Uses log-scaled lifetime Spark so the transition eases in
+ * over the last stretch before each threshold rather than snapping.
+ */
+export function eraFloat(s: GameState): number {
+  if (devEraOverride && devEraOverride >= 1 && devEraOverride <= 3) return devEraOverride;
+  const lt = Math.max(s.lifetime.spark, 1);
+  const blend = (lo: number, hi: number): number => {
+    const a = Math.log10(lo);
+    const b = Math.log10(hi);
+    return Math.max(0, Math.min(1, (Math.log10(lt) - a) / (b - a)));
+  };
+  if (lt >= ERA_AT[3]) return 3;
+  if (lt >= ERA_AT[2]) return 2 + blend(ERA_AT[2], ERA_AT[3]);
+  return 1 + blend(ERA_AT[2] / 40, ERA_AT[2]);
+}
+
+/** Progress (0..1) toward the next era, for UI. Era 3 returns 1. */
+export function eraProgress(s: GameState): number {
+  const e = worldEra(s);
+  if (e === 3) return 1;
+  return eraFloat(s) - e;
 }
 
 /** How lush the ground garden looks — drives flower count and moss spread. */

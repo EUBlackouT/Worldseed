@@ -10,7 +10,7 @@ import {
   effectiveStardust, STARDUST_SOFTCAP,
   unlockBiome, unlockedBiomeCount, upgradeCost, upgradeMaxed, upgradeVisible,
   ACHIEVEMENTS, clickSeed, clickVeil, clickCrown,
-  catchGardenPetal, gardenCommunionKinds,
+  catchGardenPetal, gardenCommunionKinds, worldEra, ERA_INFO,
   canAffordVeil, unlockVeil, veilRequirementMet, veilRequirementParts,
   canAffordCrown, crownRequirementMet, crownRequirementParts, crownTeaserVisible, unlockCrown,
   achievementProgress, fusionStatus, BIOME_BY_ID,
@@ -758,6 +758,16 @@ function upgradesSignature(): string {
 /** Buy quantity for the upgrade shop: 1, 10, or as many as affordable. */
 let buyQty: 1 | 10 | "max" = 1;
 
+/** The "Tending …" header, with the current Era appended for the Hearth journey. */
+function tendingHeaderHTML(seed: ConstellationId): string {
+  let suffix = "";
+  if (seed === "hearth") {
+    const info = ERA_INFO[worldEra(G.state)];
+    suffix = ` <span class="era-badge" title="${info.tagline}">${info.name}</span>`;
+  }
+  return `<span class="constellation-context-label">Tending</span> ${CONSTELLATION_LABELS[seed]}${suffix}`;
+}
+
 function mountUpgrades(root: HTMLElement): () => void {
   tabSignature = upgradesSignature();
   const seed = seedView.activeSeed;
@@ -765,7 +775,7 @@ function mountUpgrades(root: HTMLElement): () => void {
 
   const ctx = document.createElement("div");
   ctx.className = "constellation-context";
-  ctx.innerHTML = `<span class="constellation-context-label">Tending</span> ${CONSTELLATION_LABELS[seed]}`;
+  ctx.innerHTML = tendingHeaderHTML(seed);
   root.appendChild(ctx);
 
   // buy ×1 / ×10 / Max toggle
@@ -1275,7 +1285,7 @@ function mountWorlds(root: HTMLElement): () => void {
   const seed = seedView.activeSeed;
   const ctx = document.createElement("div");
   ctx.className = "constellation-context";
-  ctx.innerHTML = `<span class="constellation-context-label">Tending</span> ${CONSTELLATION_LABELS[seed]}`;
+  ctx.innerHTML = tendingHeaderHTML(seed);
   root.appendChild(ctx);
 
   let veilBtn: HTMLButtonElement | null = null;
@@ -2954,6 +2964,26 @@ interface HandbookEntry { title: string; show: () => boolean; body: () => string
 const EVENT_NAME = new Map(EVENTS.map((e) => [e.id, e.name]));
 
 const HANDBOOK: HandbookEntry[] = [
+  {
+    title: "The Three Eras",
+    show: () => true,
+    body: () => {
+      const e = worldEra(G.state);
+      const row = (n: 1 | 2 | 3) =>
+        `<tr${n === e ? ' style="color:var(--gold-bright)"' : ""}><td><b>${ERA_INFO[n].name}</b></td><td>${ERA_INFO[n].tagline}</td></tr>`;
+      return `
+      <p>Your Worldseed lives one long journey through three eras. The world around it
+      transforms as it grows \u2014 and the era never regresses, even when you Ascend.</p>
+      <table class="hb-table">
+        <tr><th>Era</th><th>What it is</th></tr>
+        ${row(1)}${row(2)}${row(3)}
+      </table>
+      <p>You are currently in <b>${ERA_INFO[e].name}</b>. The era advances with your
+      <i>lifetime</i> Spark, so every run carries you closer to Yggdrasil.</p>
+      <p>The grown tree always sheds <b>fruit</b>; summoned spirits gather it \u2014 ground-spirits
+      on the asteroid, winged kin in the sky, cosmic beings among the galaxies.</p>`;
+    },
+  },
   {
     title: "Systems at a Glance",
     show: () => true,
