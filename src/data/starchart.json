@@ -1,0 +1,112 @@
+[
+  {
+    "id": "dawn_soil",
+    "branch": "dawn",
+    "name": "Quickened Soil",
+    "desc": "Every new universe begins with 2 Sproutlings already humming in the moss.",
+    "cost": 2
+  },
+  {
+    "id": "dawn_lagoon",
+    "branch": "dawn",
+    "name": "Wakened Lagoon",
+    "desc": "Glassreef Lagoon begins every run already awake, coral glowing.",
+    "cost": 6,
+    "requires": "dawn_soil"
+  },
+  {
+    "id": "dawn_cradle",
+    "branch": "dawn",
+    "name": "Deep-Rooted Cradle",
+    "desc": "Verdant Cradle begins every run at level 5 \u2014 the roots remember.",
+    "cost": 14,
+    "requires": "dawn_lagoon"
+  },
+  {
+    "id": "dawn_forge",
+    "branch": "dawn",
+    "name": "Hearthfire Memory",
+    "desc": "Emberclock Foundry begins every run already awake, gears warm.",
+    "cost": 30,
+    "requires": "dawn_cradle"
+  },
+  {
+    "id": "drift_watch",
+    "branch": "drift",
+    "name": "The Long Watch",
+    "desc": "Your worlds grow for 2 extra hours while you are away (+2h offline cap).",
+    "cost": 3
+  },
+  {
+    "id": "drift_dream",
+    "branch": "drift",
+    "name": "Dreaming Soil",
+    "desc": "+10% offline efficiency \u2014 the garden barely notices you left.",
+    "cost": 8,
+    "requires": "drift_watch"
+  },
+  {
+    "id": "drift_tireless",
+    "branch": "drift",
+    "name": "Tireless Worlds",
+    "desc": "+20% to ALL production, across every constellation, forever.",
+    "cost": 18,
+    "requires": "drift_dream"
+  },
+  {
+    "id": "drift_gravity",
+    "branch": "drift",
+    "name": "Gentle Gravity",
+    "desc": "+25% Stardust forged at every World Ascension.",
+    "cost": 40,
+    "requires": "drift_tireless"
+  },
+  {
+    "id": "hand_touch",
+    "branch": "hand",
+    "name": "Gilded Touch",
+    "desc": "+25% to every touch \u2014 Spark, Lumen and Radiance alike.",
+    "cost": 3
+  },
+  {
+    "id": "hand_call",
+    "branch": "hand",
+    "name": "Starcaller",
+    "desc": "Bloom Events arrive 20% sooner. The sky listens for you.",
+    "cost": 8,
+    "requires": "hand_touch"
+  },
+  {
+    "id": "hand_comet",
+    "branch": "hand",
+    "name": "Twin Comets",
+    "desc": "+50% rewards from every Bloom Event.",
+    "cost": 18,
+    "requires": "hand_call"
+  },
+  {
+    "id": "hand_storm",
+    "branch": "hand",
+    "name": "Stormbound Heart",
+    "desc": "+10% critical click chance, always.",
+    "cost": 40,
+    "requires": "hand_comet"
+  },
+  {
+    "id": "dawn_augur",
+    "branch": "dawn",
+    "name": "The Augur's Lens",
+    "desc": "Read the sky twice: reroll your run's Omen, once per run.",
+    "cost": 60,
+    "requires": "dawn_forge"
+  },
+  {
+    "id": "deep_sky",
+    "branch": "deep",
+    "name": "The Deep Sky",
+    "desc": "Pour Stardust into the dark between the stars. +5% to ALL production, compounding \u2014 and the Deep Sky is never full. Each depth costs more.",
+    "cost": 120,
+    "requiresAll": ["dawn_forge", "drift_gravity", "hand_storm"],
+    "repeatCostMult": 2.2
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "falling_star",
+    "name": "Falling Star",
+    "desc": "A star falls! Catch it within 10 seconds for a Spark burst!",
+    "type": "click_challenge",
+    "duration": 10,
+    "reward": { "type": "sparkBurst", "multiplier": 10 },
+    "weight": 30
+  },
+  {
+    "id": "dew_rain",
+    "name": "Dew Rain",
+    "desc": "Gentle rain falls over the lagoon. Dew production tripled!",
+    "type": "buff",
+    "duration": 30,
+    "effect": { "type": "dewMult", "value": 3 },
+    "weight": 20,
+    "requiresBiome": "glassreef"
+  },
+  {
+    "id": "ember_surge",
+    "name": "Ember Surge",
+    "desc": "The forges roar! All production doubled!",
+    "type": "buff",
+    "duration": 45,
+    "effect": { "type": "automationMult", "value": 2 },
+    "weight": 20,
+    "requiresBiome": "emberclock"
+  },
+  {
+    "id": "echo_whisper",
+    "name": "Echo Whisper",
+    "desc": "Ancient whispers grant a 25% upgrade discount!",
+    "type": "buff",
+    "duration": 60,
+    "effect": { "type": "costDiscount", "value": 0.25 },
+    "weight": 20,
+    "requiresBiome": "moonmoth"
+  },
+  {
+    "id": "thunder_bloom",
+    "name": "Thunder Bloom",
+    "desc": "Storm energy crackles! +25% critical click chance!",
+    "type": "buff",
+    "duration": 30,
+    "effect": { "type": "critChance", "value": 0.25 },
+    "weight": 20,
+    "requiresBiome": "thunderbloom"
+  },
+  {
+    "id": "aurora_veil",
+    "name": "Aurora Veil",
+    "desc": "The Veil shivers with colour! All Veil gains doubled!",
+    "type": "buff",
+    "duration": 40,
+    "effect": { "type": "veilMult", "value": 2 },
+    "weight": 18,
+    "requiresBiome": "crystalline"
+  },
+  {
+    "id": "loomsong",
+    "name": "Loomsong",
+    "desc": "The Loom hums an old bargain: upgrades cost 35% less!",
+    "type": "buff",
+    "duration": 45,
+    "effect": { "type": "costDiscount", "value": 0.35 },
+    "weight": 16,
+    "requiresBiome": "loom"
+  },
+  {
+    "id": "fusion_overdrive",
+    "name": "Fusion Overdrive",
+    "desc": "The engines sing! Full fusion output with NO input drain!",
+    "type": "buff",
+    "duration": 30,
+    "effect": { "type": "fusionFree", "value": 1 },
+    "weight": 16,
+    "requiresBiome": "kilncradle"
+  },
+  {
+    "id": "dawnlight_chorus",
+    "name": "Dawnlight Chorus",
+    "desc": "Dawn breaks twice! All Crown gains \u00D72.5!",
+    "type": "buff",
+    "duration": 30,
+    "effect": { "type": "crownMult", "value": 2.5 },
+    "weight": 16,
+    "requiresBiome": "mirrormere"
+  }
+]

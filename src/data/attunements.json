@@ -1,0 +1,44 @@
+[
+  {
+    "id": "gardener",
+    "name": "Hand of the Gardener",
+    "desc": "Active clicking focus. +50% click power, +25% crit damage.",
+    "bonuses": { "clickMult": 1.5, "critDamageMult": 1.25 }
+  },
+  {
+    "id": "grove",
+    "name": "Dreaming Grove",
+    "desc": "Idle and offline focus. +40% idle production, +30% offline cap.",
+    "bonuses": { "idleMult": 1.4, "offlineCapMult": 1.3 }
+  },
+  {
+    "id": "storm",
+    "name": "Storm Choir",
+    "desc": "Crit and event focus. +15% crit chance, +50% event rewards.",
+    "bonuses": { "critChanceBonus": 0.15, "eventMult": 1.5 }
+  },
+  {
+    "id": "clockroot",
+    "name": "Clockroot Engine",
+    "desc": "Automation focus. -8% upgrade costs, +25% Sproutling efficiency.",
+    "bonuses": { "costReduction": 0.08, "sproutlingMult": 1.25 }
+  },
+  {
+    "id": "veilwalker",
+    "name": "Veilwalker",
+    "desc": "Second-garden focus. +35% Veil production, +20% Lumen from touches.",
+    "bonuses": { "veilMult": 1.35 }
+  },
+  {
+    "id": "dawnbearer",
+    "name": "Dawnbearer",
+    "desc": "Crown focus. +35% Crown production, +15% fusion engine efficiency.",
+    "bonuses": { "crownMult": 1.35, "fusionEff": 1.15 }
+  },
+  {
+    "id": "triad",
+    "name": "Triad Weaver",
+    "desc": "All three seeds at once. +15% click & idle, +10% Veil & Crown.",
+    "bonuses": { "clickMult": 1.15, "idleMult": 1.15, "veilMult": 1.1, "crownMult": 1.1 }
+  }
+]

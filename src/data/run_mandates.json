@@ -1,0 +1,74 @@
+[
+  {
+    "id": "restless_hand",
+    "name": "Mandate of the Restless Hand",
+    "flavor": "The seed wants to be touched.",
+    "desc": "Click the Worldseed 120 times.",
+    "type": "clicks",
+    "goal": 120,
+    "bonusStardustPct": 0.18
+  },
+  {
+    "id": "spark_rush",
+    "name": "Mandate of the Bright Run",
+    "flavor": "Earn hard, ascend harder.",
+    "desc": "Earn 80,000 Spark this run.",
+    "type": "runSpark",
+    "goal": 80000,
+    "bonusStardustPct": 0.22
+  },
+  {
+    "id": "lagoon_call",
+    "name": "Mandate of the Lagoon",
+    "flavor": "The coral waits under glass.",
+    "desc": "Awaken Glassreef Lagoon.",
+    "type": "biomeUnlock",
+    "biome": "glassreef",
+    "bonusStardustPct": 0.15
+  },
+  {
+    "id": "forge_call",
+    "name": "Mandate of the Forge",
+    "flavor": "Heat the gears again.",
+    "desc": "Awaken Emberclock Foundry.",
+    "type": "biomeUnlock",
+    "biome": "emberclock",
+    "bonusStardustPct": 0.15
+  },
+  {
+    "id": "event_hunter",
+    "name": "Mandate of Falling Stars",
+    "flavor": "The sky offers gifts to the attentive.",
+    "desc": "Catch 3 Bloom Events this run.",
+    "type": "runEvents",
+    "goal": 3,
+    "bonusStardustPct": 0.2
+  },
+  {
+    "id": "tinkerer",
+    "name": "Mandate of the Tinkerer",
+    "flavor": "Improve the atelier piece by piece.",
+    "desc": "Buy 6 upgrade levels this run.",
+    "type": "runUpgrades",
+    "goal": 6,
+    "bonusStardustPct": 0.16
+  },
+  {
+    "id": "deep_clicks",
+    "name": "Mandate of Deep Roots",
+    "flavor": "Patience, then power.",
+    "desc": "Click the Worldseed 300 times.",
+    "type": "clicks",
+    "goal": 300,
+    "bonusStardustPct": 0.25
+  },
+  {
+    "id": "world_waker",
+    "name": "Mandate of the World-Waker",
+    "flavor": "Wake three terrariums before you leave.",
+    "desc": "Awaken 3 Hearth worlds.",
+    "type": "hearthWorlds",
+    "goal": 3,
+    "bonusStardustPct": 0.2
+  }
+]

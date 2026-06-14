@@ -1,0 +1,35 @@
+{
+  "baseClickPower": 1,
+  "prestigeDivisor": 5500000,
+  "minAscensionStardust": 7,
+  "stardustProductionBonus": 0.035,
+  "offlineCapHours": 8,
+  "offlineEfficiency": 0.5,
+  "autosaveIntervalMs": 5000,
+  "eventUnlockRunSpark": 1200,
+  "eventMinIntervalSec": 90,
+  "eventMaxIntervalSec": 180,
+  "attunementUnlockRunSpark": 2500,
+  "relicTabUnlockRunSpark": 9000,
+  "ascensionTabUnlockRunSpark": 500000,
+  "critBaseChance": 0.05,
+  "critBaseMultiplier": 2,
+  "comboWindowMs": 800,
+  "comboMaxBonus": 2,
+  "milestoneLevels": [10, 25, 50, 100],
+  "veil": {
+    "requireAscensions": 4,
+    "requireLifetimeSpark": 80000000,
+    "cost": { "spark": 4000000, "dew": 20000, "ember": 10000, "echo": 4000 },
+    "baseLumenClick": 1
+  },
+  "crown": {
+    "teaserAscensions": 5,
+    "teaserLifetimeLumen": 1200000,
+    "requireAscensions": 10,
+    "requireLifetimeSpark": 2000000000,
+    "requireLifetimeLumen": 20000000,
+    "cost": { "spark": 250000000, "lumen": 2000000, "prism": 100000, "rime": 50000, "filament": 20000, "echo": 400000 },
+    "baseRadianceClick": 2
+  }
+}

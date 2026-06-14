@@ -1,0 +1,331 @@
+[
+  {
+    "id": "verdant",
+    "name": "Verdant Cradle",
+    "desc": "Moss, roots, and fireflies nurture the seed.",
+    "theme": { "primary": "#2ecc71", "secondary": "#27ae60", "glow": "#58d68d", "accent": "#f4d03f" },
+    "unlockRequirement": { "type": "default" },
+    "baseProduction": { "spark": 0.1 },
+    "specialEffect": "clickBonus",
+    "specialPerLevel": 0.02,
+    "maxLevel": 50,
+    "quirk": { "kind": "bloom", "name": "Bloom Cycle", "desc": "Every 2 minutes the cradle blossoms for 15s \u2014 seed touches give double Spark.", "periodSec": 120, "activeSec": 15, "mult": 2 },
+    "workings": [
+      { "id": "mossheart", "name": "Mossheart Chorus", "desc": "Dew-fed moss spirits sing the roots awake. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 200, "costResource": "dew", "costMult": 2.2, "maxLevel": 10 },
+      { "id": "rootpaths", "name": "Rootbound Paths", "desc": "Old roots remember the way. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 50000, "costResource": "spark", "costMult": 2.6, "maxLevel": 10 },
+      { "id": "evergold", "name": "Evergold Petals", "desc": "The blossoms refuse to close. Bloom Cycle lasts +1s per level.", "effect": "quirk", "baseEffect": 1, "baseCost": 100, "costResource": "echo", "costMult": 2.4, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "glassreef",
+    "name": "Glassreef Lagoon",
+    "desc": "Glowing coral and jellyfish produce Dew.",
+    "theme": { "primary": "#3498db", "secondary": "#2980b9", "glow": "#5dade2", "accent": "#48c9b0" },
+    "unlockRequirement": { "type": "totalSpark", "amount": 1000 },
+    "baseProduction": { "dew": 0.2 },
+    "specialEffect": "offlineBonus",
+    "specialPerLevel": 0.05,
+    "maxLevel": 50,
+    "quirk": { "kind": "pool", "name": "Tidepool", "desc": "The lagoon bottles Dew between visits \u2014 collect up to 5 minutes' worth.", "capSec": 300, "fillSec": 900 },
+    "unlockCost": { "spark": 450 },
+    "workings": [
+      { "id": "tidelight", "name": "Tidelight Gardens", "desc": "Spark-warmed currents feed the coral shelves. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 30000, "costResource": "spark", "costMult": 2.2, "maxLevel": 10 },
+      { "id": "sluices", "name": "Pearl Sluices", "desc": "The lagoon learns to grow itself. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 400, "costResource": "dew", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "deepening", "name": "The Deepening", "desc": "The Tidepool runs deeper and fills faster. +10% pool per level.", "effect": "quirk", "baseEffect": 0.1, "baseCost": 150, "costResource": "ember", "costMult": 2.4, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "emberclock",
+    "name": "Emberclock Foundry",
+    "desc": "Clockwork forges burn eternal Ember.",
+    "theme": { "primary": "#e67e22", "secondary": "#d35400", "glow": "#f39c12", "accent": "#f1c40f" },
+    "unlockRequirement": { "type": "sproutlings", "amount": 3, "spark": 9000 },
+    "baseProduction": { "ember": 0.15 },
+    "specialEffect": "costReduction",
+    "specialPerLevel": 0.01,
+    "maxLevel": 50,
+    "quirk": { "kind": "cycle", "name": "White-Hot", "desc": "Every 90 seconds the forges blaze white-hot for 12s \u2014 Ember production \u00D73.", "periodSec": 90, "activeSec": 12, "mult": 3 },
+    "unlockCost": { "spark": 3200 },
+    "workings": [
+      { "id": "bellows", "name": "Bellows Automata", "desc": "Dew-cooled pistons never tire. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 600, "costResource": "dew", "costMult": 2.3, "maxLevel": 10 },
+      { "id": "guilds", "name": "Gearwise Guilds", "desc": "The forge sprites unionize, efficiently. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 350, "costResource": "ember", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "stoked", "name": "Stoked Coals", "desc": "The blaze holds its breath longer. White-Hot lasts +1s per level.", "effect": "quirk", "baseEffect": 1, "baseCost": 250, "costResource": "echo", "costMult": 2.4, "maxLevel": 8 }
+    ]
+  },
+  {
+    "id": "moonmoth",
+    "name": "Moonmoth Library",
+    "desc": "Moths and moonlight weave Echo.",
+    "theme": { "primary": "#9b59b6", "secondary": "#8e44ad", "glow": "#bb8fce", "accent": "#aed6f1" },
+    "unlockRequirement": { "type": "dew", "amount": 120, "spark": 45000 },
+    "baseProduction": { "echo": 0.1 },
+    "specialEffect": "researchSpeed",
+    "specialPerLevel": 0.03,
+    "maxLevel": 50,
+    "quirk": { "kind": "pool", "name": "Moth Post", "desc": "Moths carry bundles of Echo home while you read elsewhere \u2014 collect up to 8 minutes' worth.", "capSec": 480, "fillSec": 1600 },
+    "unlockCost": { "spark": 20000, "dew": 90 },
+    "workings": [
+      { "id": "scribes", "name": "Inkwing Scribes", "desc": "Ember-lit lanterns keep the moths writing all night. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 500, "costResource": "ember", "costMult": 2.3, "maxLevel": 10 },
+      { "id": "stacks", "name": "The Quiet Stacks", "desc": "Knowledge files itself. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 220, "costResource": "echo", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "satchels", "name": "Moonsilk Satchels", "desc": "The moths carry heavier bundles. Moth Post +10% per level.", "effect": "quirk", "baseEffect": 0.1, "baseCost": 2000, "costResource": "dew", "costMult": 2.4, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "thunderbloom",
+    "name": "Thunderbloom Peaks",
+    "desc": "Storm flowers crackle with lightning.",
+    "theme": { "primary": "#e74c3c", "secondary": "#c0392b", "glow": "#f1948a", "accent": "#f7dc6f" },
+    "unlockRequirement": { "type": "ember", "amount": 80, "spark": 220000 },
+    "baseProduction": { "spark": 0.5 },
+    "specialEffect": "critBonus",
+    "specialPerLevel": 0.01,
+    "maxLevel": 50,
+    "quirk": { "kind": "charge", "name": "Static Charge", "desc": "Every seed touch charges the peaks. At full charge: a lightning burst of Spark and guaranteed crits for 5s.", "clicksNeeded": 80, "burstClicks": 40, "burstSec": 5 },
+    "unlockCost": { "spark": 100000, "ember": 65 },
+    "workings": [
+      { "id": "trellis", "name": "Stormroot Trellis", "desc": "Echo-tuned vines drink the lightning whole. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 350, "costResource": "echo", "costMult": 2.3, "maxLevel": 10 },
+      { "id": "terraces", "name": "Lightning Terraces", "desc": "The peaks shape themselves for the storms. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 900, "costResource": "ember", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "capacitor", "name": "Capacitor Vines", "desc": "The vines hold the storm closer. Static Charge needs \u22123 clicks per level.", "effect": "quirk", "baseEffect": 3, "baseCost": 500000, "costResource": "spark", "costMult": 2.5, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "singularity",
+    "name": "The Quiet Singularity",
+    "desc": "Cosmic silence bends reality itself.",
+    "theme": { "primary": "#1a1a2e", "secondary": "#16213e", "glow": "#e94560", "accent": "#ffffff" },
+    "unlockRequirement": { "type": "echo", "amount": 50, "spark": 2200000 },
+    "baseProduction": { "echo": 0.05, "spark": 1 },
+    "specialEffect": "stardustMult",
+    "specialPerLevel": 0.05,
+    "maxLevel": 50,
+    "quirk": { "kind": "stillness", "name": "The Quiet", "desc": "Leave the seeds untouched for 45s and the Singularity hums \u2014 ALL production rises while you are still.", "idleSec": 45, "mult": 0.15 },
+    "unlockCost": { "spark": 900000, "echo": 40 },
+    "workings": [
+      { "id": "horizon", "name": "Event-Horizon Bloom", "desc": "Echo folded past the edge returns heavier. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 600, "costResource": "echo", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "folded", "name": "Folded Space", "desc": "Growth costs less when distance is negotiable. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 2000000, "costResource": "spark", "costMult": 2.6, "maxLevel": 10 },
+      { "id": "silence", "name": "Deeper Silence", "desc": "The hush grows heavier and kinder. The Quiet +2% per level.", "effect": "quirk", "baseEffect": 0.02, "baseCost": 800, "costResource": "echo", "costMult": 2.5, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "crystalline",
+    "name": "Crystalline Hollows",
+    "desc": "Prism-light caverns refract creation itself back into the Hearth.",
+    "constellation": "veil",
+    "theme": { "primary": "#5dade2", "secondary": "#8e7cc3", "glow": "#9bdcff", "accent": "#ff9ff3" },
+    "unlockRequirement": { "type": "lumenGathered", "amount": 400 },
+    "baseProduction": { "prism": 0.08 },
+    "specialEffect": "prismLight",
+    "specialPerLevel": 0.02,
+    "maxLevel": 60,
+    "quirk": { "kind": "cycle", "name": "Resonance", "desc": "Every 2.5 minutes the caverns ring in harmony for 15s \u2014 Prism production \u00D72.5.", "periodSec": 150, "activeSec": 15, "mult": 2.5 },
+    "unlockCost": { "lumen": 250, "dew": 2500 },
+    "workings": [
+      { "id": "refraction", "name": "Refraction Choirs", "desc": "Lumen sung through the lattice splits brighter. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 3000, "costResource": "lumen", "costMult": 2.3, "maxLevel": 10 },
+      { "id": "lattices", "name": "Hollow Lattices", "desc": "The caverns carve their own galleries. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 120, "costResource": "prism", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "chord", "name": "Sustained Chord", "desc": "The harmony refuses to fade. Resonance lasts +1s per level.", "effect": "quirk", "baseEffect": 1, "baseCost": 100, "costResource": "rime", "costMult": 2.4, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "mistweald",
+    "name": "Mistweald Fen",
+    "desc": "Hearth dew condenses into pale Lumen-mist between the gardens.",
+    "constellation": "veil",
+    "theme": { "primary": "#7fb3d5", "secondary": "#5499c7", "glow": "#aed6f1", "accent": "#48c9b0" },
+    "unlockRequirement": { "type": "lumenGathered", "amount": 650 },
+    "baseProduction": { "lumen": 0.04 },
+    "specialEffect": "mistGlow",
+    "specialPerLevel": 0.015,
+    "maxLevel": 55,
+    "quirk": { "kind": "pool", "name": "Mist Jar", "desc": "The fen bottles Lumen while you tend elsewhere \u2014 collect up to 6 minutes' worth.", "capSec": 360, "fillSec": 1200 },
+    "unlockCost": { "lumen": 180, "dew": 900, "spark": 85000 },
+    "workings": [
+      { "id": "mistnets", "name": "Mist-Nets", "desc": "Dew-wet gauze catches more light. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 2000, "costResource": "dew", "costMult": 2.3, "maxLevel": 10 },
+      { "id": "fenpaths", "name": "Fen Paths", "desc": "The weald remembers your footsteps. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 90, "costResource": "lumen", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "deeperjar", "name": "Deeper Jar", "desc": "The Mist Jar holds more between visits. +10% per level.", "effect": "quirk", "baseEffect": 0.1, "baseCost": 120, "costResource": "prism", "costMult": 2.4, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "frostfire",
+    "name": "Frostfire Tundra",
+    "desc": "Cold flames temper every click, here and back home.",
+    "constellation": "veil",
+    "theme": { "primary": "#5dade2", "secondary": "#2e86c1", "glow": "#aee6ff", "accent": "#48c9b0" },
+    "unlockRequirement": { "type": "prism", "amount": 60, "lumen": 4000 },
+    "baseProduction": { "rime": 0.06 },
+    "specialEffect": "rimeTemper",
+    "specialPerLevel": 0.02,
+    "maxLevel": 60,
+    "quirk": { "kind": "cycle", "name": "Deep Thaw", "desc": "Every 2 minutes the permafrost cracks for 10s \u2014 Rime production \u00D73.", "periodSec": 120, "activeSec": 10, "mult": 3 },
+    "unlockCost": { "lumen": 2000, "prism": 40, "ember": 4000 },
+    "workings": [
+      { "id": "braziers", "name": "Bluefire Braziers", "desc": "Prism-cut wicks burn colder, harder. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 250, "costResource": "prism", "costMult": 2.3, "maxLevel": 10 },
+      { "id": "aurora", "name": "Aurora Channels", "desc": "The sky pays for the digging. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 80, "costResource": "rime", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "lingering", "name": "Lingering Thaw", "desc": "The cracks stay warm a little longer. Deep Thaw lasts +1s per level.", "effect": "quirk", "baseEffect": 1, "baseCost": 50, "costResource": "filament", "costMult": 2.4, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "loom",
+    "name": "The Loom of Night",
+    "desc": "Star-threads woven into the worlds still to come.",
+    "constellation": "veil",
+    "theme": { "primary": "#34495e", "secondary": "#1b2631", "glow": "#d6c9ff", "accent": "#f1c40f" },
+    "unlockRequirement": { "type": "rime", "amount": 150, "lumen": 30000 },
+    "baseProduction": { "filament": 0.04 },
+    "specialEffect": "starweave",
+    "specialPerLevel": 0.04,
+    "maxLevel": 60,
+    "quirk": { "kind": "pool", "name": "Patient Weave", "desc": "The Loom weaves Filament while you look away \u2014 collect up to 10 minutes' worth.", "capSec": 600, "fillSec": 2000 },
+    "unlockCost": { "lumen": 15000, "rime": 80, "echo": 5000 },
+    "workings": [
+      { "id": "tension", "name": "Thread-Tension Looms", "desc": "Rime-stiffened warps never slacken. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 200, "costResource": "rime", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "shuttles", "name": "Star-Shuttle Guides", "desc": "The shuttles learn the pattern by heart. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 60, "costResource": "filament", "costMult": 2.5, "maxLevel": 10 },
+      { "id": "warp", "name": "Wider Warp", "desc": "The Patient Weave stretches further between visits. +10% per level.", "effect": "quirk", "baseEffect": 0.1, "baseCost": 600, "costResource": "prism", "costMult": 2.4, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "moonshroud",
+    "name": "Moonshroud Archive",
+    "desc": "Veil moths read Hearth Echo by moonlight \u2014 memory crosses the boundary.",
+    "constellation": "veil",
+    "theme": { "primary": "#8e7cc3", "secondary": "#5b2c6f", "glow": "#d7bde2", "accent": "#aed6f1" },
+    "unlockRequirement": { "type": "rime", "amount": 100, "lumen": 12000 },
+    "baseProduction": { "echo": 0.035, "prism": 0.03 },
+    "specialEffect": "moonEcho",
+    "specialPerLevel": 0.02,
+    "maxLevel": 55,
+    "quirk": { "kind": "cycle", "name": "Moonrise", "desc": "Every 100s the archive opens for 14s \u2014 Echo and Prism production \u00D72.", "periodSec": 100, "activeSec": 14, "mult": 2 },
+    "unlockCost": { "lumen": 8000, "rime": 60, "echo": 3000, "ember": 6000 },
+    "workings": [
+      { "id": "inkwings", "name": "Inkwing Scribes", "desc": "Ember-warmed quills never dry. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 400, "costResource": "ember", "costMult": 2.3, "maxLevel": 10 },
+      { "id": "shroudstacks", "name": "Shrouded Stacks", "desc": "Knowledge files itself in the dark. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 70, "costResource": "echo", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "longmoon", "name": "Long Moon", "desc": "Moonrise lingers a breath longer. +1s active per level.", "effect": "quirk", "baseEffect": 1, "baseCost": 100, "costResource": "prism", "costMult": 2.4, "maxLevel": 8 }
+    ]
+  },
+  {
+    "id": "veilheart",
+    "name": "The Veiled Heart",
+    "desc": "Where both gardens meet in silence \u2014 the second constellation's quiet crown.",
+    "constellation": "veil",
+    "theme": { "primary": "#1a1a2e", "secondary": "#4a235a", "glow": "#d6c9ff", "accent": "#f8f4ff" },
+    "unlockRequirement": { "type": "filament", "amount": 200, "lumen": 120000 },
+    "baseProduction": { "lumen": 0.6, "filament": 0.05 },
+    "specialEffect": "stardustMult",
+    "specialPerLevel": 0.05,
+    "maxLevel": 60,
+    "quirk": { "kind": "stillness", "name": "Veiled Quiet", "desc": "Leave both seeds untouched for 50s and the Heart hums \u2014 ALL Veil production rises while you are still.", "idleSec": 50, "mult": 0.18 },
+    "unlockCost": { "lumen": 90000, "filament": 220, "echo": 50000, "spark": 6000000 },
+    "workings": [
+      { "id": "heartchoir", "name": "Heart-Choir", "desc": "Filament and Lumen sung as one. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 500, "costResource": "filament", "costMult": 2.5, "maxLevel": 10 },
+      { "id": "foldedveil", "name": "Folded Veil", "desc": "Distance is negotiable here. \u22123% Grow cost per level.", "effect": "thrift", "baseEffect": 0.03, "baseCost": 1500000, "costResource": "spark", "costMult": 2.6, "maxLevel": 10 },
+      { "id": "deeperhush", "name": "Deeper Hush", "desc": "The Veiled Quiet grows kinder. +2% per level.", "effect": "quirk", "baseEffect": 0.02, "baseCost": 800, "costResource": "lumen", "costMult": 2.5, "maxLevel": 10 }
+    ]
+  },
+  {
+    "id": "kilncradle",
+    "name": "The Kilncradle",
+    "desc": "A crucible where Hearth ember and Veil rime fuse into Emberfrost.",
+    "constellation": "crown",
+    "theme": { "primary": "#b9554d", "secondary": "#2e86c1", "glow": "#ffb45e", "accent": "#7fd4ff" },
+    "unlockRequirement": { "type": "radianceGathered", "amount": 150000 },
+    "baseProduction": { "emberfrost": 0.05 },
+    "fusionInputs": { "ember": 5, "rime": 0.09 },
+    "specialEffect": "twinforge",
+    "specialPerLevel": 0.03,
+    "maxLevel": 70,
+    "unlockCost": { "radiance": 900, "ember": 35000, "rime": 700 },
+    "workings": [
+      { "id": "crucibles", "name": "Twin-Flame Crucibles", "desc": "Fire and frost poured in the same breath. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 1500, "costResource": "radiance", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "intake", "name": "Tempered Intake", "desc": "The kiln sips where it used to gulp. \u22126% fusion drain per level.", "effect": "fusion", "baseEffect": 0.06, "baseCost": 40, "costResource": "emberfrost", "costMult": 2.5, "maxLevel": 8 }
+    ]
+  },
+  {
+    "id": "sparkwell",
+    "name": "The Sparkwell",
+    "desc": "Hearth Spark and Veil Lumen poured together \u2014 the Crown's first confluence.",
+    "constellation": "crown",
+    "theme": { "primary": "#e8c574", "secondary": "#8e7cc3", "glow": "#ffe9a8", "accent": "#d6c9ff" },
+    "unlockRequirement": { "type": "radianceGathered", "amount": 600000 },
+    "baseProduction": { "radiance": 0.08 },
+    "fusionInputs": { "spark": 45, "lumen": 1.6 },
+    "specialEffect": "twinforge",
+    "specialPerLevel": 0.02,
+    "maxLevel": 65,
+    "unlockCost": { "radiance": 1200, "spark": 5000000, "lumen": 45000 },
+    "workings": [
+      { "id": "conduit", "name": "Twin Conduit", "desc": "Both gardens feed the well. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 1200, "costResource": "radiance", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "siphon", "name": "Gentle Siphon", "desc": "The well sips where it used to gulp. \u22126% fusion drain per level.", "effect": "fusion", "baseEffect": 0.06, "baseCost": 25, "costResource": "lumen", "costMult": 2.5, "maxLevel": 8 }
+    ]
+  },
+  {
+    "id": "dewgrasp",
+    "name": "Dewgrasp Basin",
+    "desc": "Lagoon dew and prism-light settle into Dreamglass before the Mirrormere.",
+    "constellation": "crown",
+    "theme": { "primary": "#48c9b0", "secondary": "#5dade2", "glow": "#cfe6ff", "accent": "#e8c574" },
+    "unlockRequirement": { "type": "emberfrostGathered", "amount": 80000, "radiance": 900000 },
+    "baseProduction": { "dreamglass": 0.025 },
+    "fusionInputs": { "dew": 7, "prism": 0.09 },
+    "specialEffect": "mirrorlight",
+    "specialPerLevel": 0.02,
+    "maxLevel": 65,
+    "unlockCost": { "radiance": 12000, "dew": 120000, "prism": 1200, "emberfrost": 120 },
+    "workings": [
+      { "id": "basinmirrors", "name": "Basin Mirrors", "desc": "A second reflection condenses twice. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 6000, "costResource": "radiance", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "shallowcup", "name": "Shallow Cup", "desc": "The basin skims what it once swallowed. \u22126% fusion drain per level.", "effect": "fusion", "baseEffect": 0.06, "baseCost": 30, "costResource": "dreamglass", "costMult": 2.5, "maxLevel": 8 }
+    ]
+  },
+  {
+    "id": "mirrormere",
+    "name": "Mirrormere",
+    "desc": "A still lake that reflects both gardens, condensing Echo and Prism into Dreamglass.",
+    "constellation": "crown",
+    "theme": { "primary": "#7d6b9e", "secondary": "#1b2631", "glow": "#cfe6ff", "accent": "#e8c574" },
+    "unlockRequirement": { "type": "emberfrostGathered", "amount": 350000, "radiance": 1400000 },
+    "baseProduction": { "dreamglass": 0.03 },
+    "fusionInputs": { "echo": 1.6, "prism": 0.11 },
+    "specialEffect": "mirrorlight",
+    "specialPerLevel": 0.03,
+    "maxLevel": 70,
+    "unlockCost": { "radiance": 14000, "emberfrost": 140, "echo": 35000, "prism": 1500 },
+    "workings": [
+      { "id": "stillwater", "name": "Still-Water Mirrors", "desc": "A second reflection condenses twice. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 9000, "costResource": "radiance", "costMult": 2.4, "maxLevel": 10 },
+      { "id": "draught", "name": "Shallow Draught", "desc": "The lake skims what it once swallowed. \u22126% fusion drain per level.", "effect": "fusion", "baseEffect": 0.06, "baseCost": 35, "costResource": "dreamglass", "costMult": 2.5, "maxLevel": 8 }
+    ]
+  },
+  {
+    "id": "sunspire",
+    "name": "The Sunspire",
+    "desc": "Dew and star-thread spun into pure dawnlight at the summit of everything.",
+    "constellation": "crown",
+    "theme": { "primary": "#caa54a", "secondary": "#7d3c98", "glow": "#ffe9a8", "accent": "#fff7d6" },
+    "unlockRequirement": { "type": "dreamglassGathered", "amount": 150000, "radiance": 2000000 },
+    "baseProduction": { "radiance": 1.5 },
+    "fusionInputs": { "dew": 11, "filament": 0.055 },
+    "specialEffect": "dawnweave",
+    "specialPerLevel": 0.06,
+    "maxLevel": 70,
+    "unlockCost": { "radiance": 90000, "dreamglass": 250, "dew": 150000, "filament": 1500 },
+    "workings": [
+      { "id": "capacitors", "name": "Dawn Capacitors", "desc": "Morning, bottled and compounding. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 90000, "costResource": "radiance", "costMult": 2.5, "maxLevel": 10 },
+      { "id": "wicks", "name": "Threadspun Wicks", "desc": "Finer wicks, the same light. \u22126% fusion drain per level.", "effect": "fusion", "baseEffect": 0.06, "baseCost": 90, "costResource": "dreamglass", "costMult": 2.6, "maxLevel": 8 }
+    ]
+  },
+  {
+    "id": "aurora_throne",
+    "name": "The Aurora Throne",
+    "desc": "Emberfrost and Dreamglass kneel before the last dawn \u2014 pure Radiance crowns everything.",
+    "constellation": "crown",
+    "theme": { "primary": "#caa54a", "secondary": "#1a1a2e", "glow": "#f8f4ff", "accent": "#7fd4ff" },
+    "unlockRequirement": { "type": "dreamglassGathered", "amount": 600000, "radiance": 3500000 },
+    "baseProduction": { "radiance": 2.2 },
+    "fusionInputs": { "emberfrost": 0.45, "dreamglass": 0.35 },
+    "specialEffect": "dawnweave",
+    "specialPerLevel": 0.08,
+    "maxLevel": 75,
+    "unlockCost": { "radiance": 200000, "dreamglass": 350, "emberfrost": 250, "filament": 2000, "spark": 40000000 },
+    "workings": [
+      { "id": "thronecap", "name": "Throne Capacitors", "desc": "Morning, bottled and compounding. +10% production per level.", "effect": "prod", "baseEffect": 0.1, "baseCost": 120000, "costResource": "radiance", "costMult": 2.5, "maxLevel": 10 },
+      { "id": "aurorawicks", "name": "Aurora Wicks", "desc": "Finer wicks, the same light. \u22126% fusion drain per level.", "effect": "fusion", "baseEffect": 0.06, "baseCost": 100, "costResource": "dreamglass", "costMult": 2.6, "maxLevel": 8 }
+    ]
+  }
+]

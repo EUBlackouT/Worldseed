@@ -1,0 +1,100 @@
+[
+  {
+    "id": "stillness",
+    "name": "Trial of Stillness",
+    "desc": "Your touch wakes nothing — the Worldseed yields no Spark when clicked. Grow a universe with patience alone.",
+    "flavor": "Let the garden speak first.",
+    "mods": {
+      "clickMult": 0
+    },
+    "goal": {
+      "type": "runSpark",
+      "fracOfBest": 0.75,
+      "floor": 5000000
+    },
+    "reward": {
+      "id": "tideward",
+      "name": "The Tideward",
+      "desc": "Pool worlds collect themselves the moment they brim — the tides tend their own gathering, forever."
+    }
+  },
+  {
+    "id": "hunger",
+    "name": "Trial of Hunger",
+    "desc": "All passive production ×0.05 — but every touch of the Worldseed lands ×4. Carry a starving garden by hand.",
+    "flavor": "The garden eats from your palm.",
+    "mods": {
+      "prodMult": 0.05,
+      "clickMult": 4
+    },
+    "goal": {
+      "type": "runSpark",
+      "fracOfBest": 1,
+      "floor": 10000000
+    },
+    "reward": {
+      "id": "foreman",
+      "name": "The Sproutling Foreman",
+      "desc": "The Clockroot Steward serves every Attunement from now on — spare-change upgrades buy themselves on any path."
+    }
+  },
+  {
+    "id": "thorns",
+    "name": "Trial of Thorns",
+    "desc": "Every upgrade costs ×4. Raise four worlds to level 35 while the thorns take their tax.",
+    "flavor": "What blooms through thorns blooms strongest.",
+    "mods": {
+      "costMult": 4
+    },
+    "goal": {
+      "type": "worldLevels",
+      "worlds": 4,
+      "level": 35
+    },
+    "reward": {
+      "id": "bargain",
+      "name": "Gardener's Bargain",
+      "desc": "All upgrade costs −10%, forever. The thorns remember you and part."
+    }
+  },
+  {
+    "id": "tempest",
+    "name": "Trial of the Tempest",
+    "desc": "Production is halved, but Bloom Events arrive three times as often. Ride the storm — catch 20 events in one run.",
+    "flavor": "Dance where the lightning lands.",
+    "mods": {
+      "prodMult": 0.5,
+      "eventIntervalMult": 0.333
+    },
+    "goal": {
+      "type": "events",
+      "count": 20
+    },
+    "reward": {
+      "id": "stormbell",
+      "name": "The Storm Bell",
+      "desc": "A new Ritual: ring the bell to summon a Bloom Event at will."
+    }
+  },
+  {
+    "id": "fading",
+    "name": "Trial of Fading Light",
+    "desc": "All production ×0.1. No Bloom Events come. The Rituals are silent. Only you, the seed, and what you have mastered.",
+    "flavor": "In the last light, the gardener is the garden.",
+    "mods": {
+      "prodMult": 0.1,
+      "noEvents": true,
+      "noRituals": true
+    },
+    "goal": {
+      "type": "runSpark",
+      "fracOfBest": 1.5,
+      "floor": 50000000
+    },
+    "reward": {
+      "id": "twinsoul",
+      "name": "The Twin Soul",
+      "desc": "Attune to TWO paths every run — the garden holds both halves of you at once."
+    }
+  }
+]

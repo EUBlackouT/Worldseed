@@ -1,0 +1,194 @@
+[
+  {
+    "id": "bloomwing",
+    "world": "verdant",
+    "name": "Bloomwing Butterfly",
+    "desc": "It only trusts the cradle when every blossom is open at once.",
+    "how": "Visits while the Bloom Cycle is in flower (the cradle's 15s bloom, every 2 minutes).",
+    "cond": { "type": "surge" }
+  },
+  {
+    "id": "mossfawn",
+    "world": "verdant",
+    "name": "Mosslight Fawn",
+    "desc": "Its antlers are seedlings. It is very proud of them.",
+    "how": "Visits once Verdant Cradle reaches level 25.",
+    "cond": { "type": "worldLevel", "min": 25 }
+  },
+  {
+    "id": "pearl_hermit",
+    "world": "glassreef",
+    "name": "Pearl Hermit",
+    "desc": "It moves house every high tide, always somewhere slightly shinier.",
+    "how": "Visits while the Tidepool is nearly brimming (90%+ full).",
+    "cond": { "type": "poolFull", "frac": 0.9 }
+  },
+  {
+    "id": "glass_eel",
+    "world": "glassreef",
+    "name": "Glass Eel",
+    "desc": "Visible only when the rain stirs the lagoon into ribbons of light.",
+    "how": "Visits during a Dew Rain Bloom Event.",
+    "cond": { "type": "event", "eventId": "dew_rain" }
+  },
+  {
+    "id": "salamander",
+    "world": "emberclock",
+    "name": "Ember Salamander",
+    "desc": "It naps in the coals and complains when they cool.",
+    "how": "Visits while the forges run White-Hot (the 12s blaze, every 90 seconds).",
+    "cond": { "type": "surge" }
+  },
+  {
+    "id": "cogwing",
+    "world": "emberclock",
+    "name": "Cogwing Cricket",
+    "desc": "It keeps perfect time. The gears keep up out of respect.",
+    "how": "Visits once Emberclock Foundry reaches level 30.",
+    "cond": { "type": "worldLevel", "min": 30 }
+  },
+  {
+    "id": "inkwing",
+    "world": "moonmoth",
+    "name": "Inkwing Scribe",
+    "desc": "It writes marginalia in books no one has opened yet.",
+    "how": "Visits while the Moth Post is nearly full of bundled Echo (90%+).",
+    "cond": { "type": "poolFull", "frac": 0.9 }
+  },
+  {
+    "id": "empress",
+    "world": "moonmoth",
+    "name": "Moonmoth Empress",
+    "desc": "The whole library bows, one shelf at a time, as she passes.",
+    "how": "Visits while The Quiet holds (no seed touched for 45s, Singularity awake).",
+    "cond": { "type": "stillness" }
+  },
+  {
+    "id": "stormpetrel",
+    "world": "thunderbloom",
+    "name": "Stormpetrel",
+    "desc": "It surfs the static and screams with joy. You can hear it through the glass.",
+    "how": "Visits while the Static Charge is at least three-quarters full.",
+    "cond": { "type": "charge", "frac": 0.75 }
+  },
+  {
+    "id": "fulgur_beetle",
+    "world": "thunderbloom",
+    "name": "Fulgur Beetle",
+    "desc": "Its shell holds one bottled lightning bolt. It is saving it for something.",
+    "how": "Visits during a Thunder Bloom Bloom Event.",
+    "cond": { "type": "event", "eventId": "thunder_bloom" }
+  },
+  {
+    "id": "unblinking",
+    "world": "singularity",
+    "name": "The Unblinking",
+    "desc": "It has always been there. You only just learned how to look.",
+    "how": "Visits while The Quiet holds (no seed touched for 45s).",
+    "cond": { "type": "stillness" }
+  },
+  {
+    "id": "gravity_wisp",
+    "world": "singularity",
+    "name": "Gravity Wisp",
+    "desc": "Born in the dust of a collapsing universe \u2014 yours, specifically.",
+    "how": "Visits within 10 minutes after a World Ascension.",
+    "cond": { "type": "afterAscension", "withinSec": 600 }
+  },
+  {
+    "id": "prism_moth",
+    "world": "crystalline",
+    "name": "Prism Moth",
+    "desc": "Its wings split lamplight into colours that don't have names yet.",
+    "how": "Visits while the caverns ring with Resonance (the 15s harmony, every 2.5 minutes).",
+    "cond": { "type": "surge" }
+  },
+  {
+    "id": "geode_tortoise",
+    "world": "crystalline",
+    "name": "Geode Tortoise",
+    "desc": "Cracked once, long ago. The amethyst grew back better.",
+    "how": "Visits once Crystalline Hollows reaches level 30.",
+    "cond": { "type": "worldLevel", "min": 30 }
+  },
+  {
+    "id": "rimefox",
+    "world": "frostfire",
+    "name": "Rimefox",
+    "desc": "It steps out of the permafrost only while the cracks breathe warm.",
+    "how": "Visits during the Deep Thaw (the 10s crack, every 2 minutes).",
+    "cond": { "type": "surge" }
+  },
+  {
+    "id": "aurora_hare",
+    "world": "frostfire",
+    "name": "Aurora Hare",
+    "desc": "It outruns the light. The light doesn't mind \u2014 it likes the company.",
+    "how": "Visits during an Aurora Veil Bloom Event.",
+    "cond": { "type": "event", "eventId": "aurora_veil" }
+  },
+  {
+    "id": "dream_remnant",
+    "world": "loom",
+    "name": "Dream Remnant",
+    "desc": "A scrap of whatever the Loom was weaving while you were gone.",
+    "how": "Visits in the first 2 minutes after you return from being away.",
+    "cond": { "type": "offlineReturn", "withinSec": 120 }
+  },
+  {
+    "id": "thread_spider",
+    "world": "loom",
+    "name": "Thread Spider",
+    "desc": "Eight hands. Always exactly one thread short of finished. Relatable.",
+    "how": "Visits while the Patient Weave is nearly complete (90%+ full).",
+    "cond": { "type": "poolFull", "frac": 0.9 }
+  },
+  {
+    "id": "cinder_chick",
+    "world": "kilncradle",
+    "name": "Cinder Phoenix Chick",
+    "desc": "Hatched from a coal that refused to go out. Still deciding what to become.",
+    "how": "Visits while the Kilncradle's fusion engine is running (consuming Ember + Rime).",
+    "cond": { "type": "fusionRunning" }
+  },
+  {
+    "id": "slag_golem",
+    "world": "kilncradle",
+    "name": "Slag Golem",
+    "desc": "Built itself from leftovers. Considers this a point of pride.",
+    "how": "Visits once the Kilncradle reaches level 40.",
+    "cond": { "type": "worldLevel", "min": 40 }
+  },
+  {
+    "id": "mirror_koi",
+    "world": "mirrormere",
+    "name": "Mirror Koi",
+    "desc": "It swims on both sides of the surface at once. Neither is the reflection.",
+    "how": "Visits while the Mirrormere's fusion engine is running (consuming Echo + Prism).",
+    "cond": { "type": "fusionRunning" }
+  },
+  {
+    "id": "other_gardener",
+    "world": "mirrormere",
+    "name": "The Other Gardener",
+    "desc": "It waves when you wave. It waters when you water. Its garden is doing slightly better.",
+    "how": "Visits while any Ritual is burning.",
+    "cond": { "type": "ritual" }
+  },
+  {
+    "id": "dawn_serpent",
+    "world": "sunspire",
+    "name": "Dawn Serpent",
+    "desc": "It coils around the spire each morning and drinks the first light.",
+    "how": "Visits while the Sunspire's fusion engine is running (consuming Dew + Filament).",
+    "cond": { "type": "fusionRunning" }
+  },
+  {
+    "id": "helio_moth",
+    "world": "sunspire",
+    "name": "Helio Moth",
+    "desc": "Every wingbeat is a tiny sunrise. It is completely insufferable about it.",
+    "how": "Visits while any Bloom Event is active.",
+    "cond": { "type": "anyEvent" }
+  }
+]

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="eclipse-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe9a8" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e8c574" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e8c574" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="40%" stop-color="#e8c574"/>
+      <stop offset="100%" stop-color="#b8923f"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Eclipse mark -->
+  <g transform="translate(60 60)" filter="url(#soft-glow)">
+    <circle cx="0" cy="0" r="34" fill="url(#eclipse-glow)" opacity="0.85"/>
+    <circle cx="0" cy="0" r="22" fill="#050508"/>
+    <circle cx="0" cy="0" r="28" stroke="url(#ring-gold)" stroke-width="3.2" fill="none"/>
+    <!-- light breaking through the blackout -->
+    <path d="M0 -36 L0 -26 M0 26 L0 36 M-36 0 L-26 0 M26 0 L36 0" stroke="#ffe9a8" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-25 -25 L-18 -18 M25 -25 L18 -18 M-25 25 L-18 18 M25 25 L18 18" stroke="#e8c574" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- Wordmark: BlackouT -->
+  <text x="118" y="58" font-family="Cinzel, Georgia, serif" font-size="38" font-weight="600" letter-spacing="0.06em" fill="#f0eef8">Black</text>
+  <text x="248" y="58" font-family="Cinzel, Georgia, serif" font-size="38" font-weight="700" letter-spacing="0.04em" fill="url(#ring-gold)">ouT</text>
+
+  <!-- Subtitle -->
+  <text x="118" y="88" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="500" letter-spacing="0.42em" fill="#9a97b8">GAMES</text>
+</svg>

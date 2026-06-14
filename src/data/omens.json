@@ -1,0 +1,110 @@
+[
+  {
+    "id": "ember_tide",
+    "name": "Omen of the Ember Tide",
+    "flavor": "The forges woke before you did.",
+    "summary": "Ember \u00D71.6 \u00B7 Dew \u00D70.7",
+    "mods": { "emberMult": 1.6, "dewMult": 0.7 }
+  },
+  {
+    "id": "dewfall",
+    "name": "Omen of the Long Dewfall",
+    "flavor": "Everything drips. Nothing burns quite right.",
+    "summary": "Dew \u00D71.6 \u00B7 Ember \u00D70.7",
+    "mods": { "dewMult": 1.6, "emberMult": 0.7 }
+  },
+  {
+    "id": "loud_sky",
+    "name": "Omen of the Loud Sky",
+    "flavor": "The stars will not stop talking.",
+    "summary": "Bloom Events twice as often \u00B7 click power \u00D70.8",
+    "mods": { "eventIntervalMult": 0.5, "clickMult": 0.8 }
+  },
+  {
+    "id": "still_air",
+    "name": "Omen of the Still Air",
+    "flavor": "A held breath, a heavy harvest.",
+    "summary": "ALL production \u00D71.25 \u00B7 Bloom Events half as often",
+    "mods": { "prodMult": 1.25, "eventIntervalMult": 2 }
+  },
+  {
+    "id": "open_hand",
+    "name": "Omen of the Open Hand",
+    "flavor": "This year, the garden wants your touch.",
+    "summary": "Click power \u00D71.5 \u00B7 ALL production \u00D70.85",
+    "mods": { "clickMult": 1.5, "prodMult": 0.85 }
+  },
+  {
+    "id": "deep_roots",
+    "name": "Omen of Deep Roots",
+    "flavor": "Growth comes easy. Tools come dear.",
+    "summary": "ALL production \u00D71.2 \u00B7 upgrades cost \u00D71.15",
+    "mods": { "prodMult": 1.2, "costMult": 1.15 }
+  },
+  {
+    "id": "bargain_year",
+    "name": "Omen of the Bargain Year",
+    "flavor": "Everything is for sale, even the quiet.",
+    "summary": "Upgrades cost \u00D70.85 \u00B7 ALL production \u00D70.9",
+    "mods": { "costMult": 0.85, "prodMult": 0.9 }
+  },
+  {
+    "id": "storm_eye",
+    "name": "Omen of the Storm's Eye",
+    "flavor": "The lightning knows your name this year.",
+    "summary": "+10% crit chance \u00B7 Bloom Events a third less often",
+    "mods": { "critChanceAdd": 0.1, "eventIntervalMult": 1.35 }
+  },
+  {
+    "id": "echo_choir",
+    "name": "Omen of the Echo Choir",
+    "flavor": "The library hums between the shelves.",
+    "summary": "Echo \u00D71.8 \u00B7 click power \u00D70.85",
+    "mods": { "echoMult": 1.8, "clickMult": 0.85 }
+  },
+  {
+    "id": "patient_year",
+    "name": "Omen of the Patient Year",
+    "flavor": "The garden grows best behind your back.",
+    "summary": "+5% offline efficiency \u00B7 Bloom Events a quarter less often",
+    "mods": { "offlineEffAdd": 0.05, "eventIntervalMult": 1.25 }
+  },
+  {
+    "id": "glass_tide",
+    "name": "Omen of the Glass Tide",
+    "flavor": "The lagoon rises; the forges sleep.",
+    "summary": "Dew \u00D71.4 \u00B7 Spark/s \u00D71.15 \u00B7 Ember \u00D70.75",
+    "mods": { "dewMult": 1.4, "prodMult": 1.15, "emberMult": 0.75 }
+  },
+  {
+    "id": "wild_stars",
+    "name": "Omen of Wild Stars",
+    "flavor": "The sky keeps throwing surprises.",
+    "summary": "Bloom Events +50% often \u00B7 upgrade costs \u00D71.1",
+    "mods": { "eventIntervalMult": 0.67, "costMult": 1.1 }
+  },
+  {
+    "id": "grand_harvest",
+    "name": "Grand Omen of the Double Harvest",
+    "flavor": "Once in five lifetimes, the soil remembers everything.",
+    "summary": "ALL production \u00D71.45 \u00B7 upgrades cost \u00D71.12",
+    "grand": true,
+    "mods": { "prodMult": 1.45, "costMult": 1.12 }
+  },
+  {
+    "id": "grand_meteors",
+    "name": "Grand Omen of the Meteor Year",
+    "flavor": "The heavens compete for your attention.",
+    "summary": "Bloom Events \u00D72.5 often \u00B7 +15% crit \u00B7 click \u00D70.8",
+    "grand": true,
+    "mods": { "eventIntervalMult": 0.4, "critChanceAdd": 0.15, "clickMult": 0.8 }
+  },
+  {
+    "id": "grand_ascendant",
+    "name": "Grand Omen of the Ascendant Sky",
+    "flavor": "This universe was born to be released.",
+    "summary": "+35% Stardust forged \u00B7 ALL production \u00D70.9",
+    "grand": true,
+    "mods": { "stardustGainMult": 1.35, "prodMult": 0.9 }
+  }
+]

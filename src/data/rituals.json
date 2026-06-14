@@ -1,0 +1,52 @@
+[
+  {
+    "id": "emberwake",
+    "name": "Rite of Emberwake",
+    "desc": "Pour Ember into the forge-heart: ALL production \u00D71.75 for 45s.",
+    "requiresBiome": "emberclock",
+    "cost": { "res": "ember", "seconds": 120, "min": 40 },
+    "effect": { "type": "automationMult", "value": 1.75 },
+    "duration": 45,
+    "cooldownSec": 480
+  },
+  {
+    "id": "rootsong",
+    "name": "Rite of Rootsong",
+    "desc": "Sing Echo down into the roots: every touch \u00D72 for 60s.",
+    "requiresBiome": "moonmoth",
+    "cost": { "res": "echo", "seconds": 90, "min": 25 },
+    "effect": { "type": "clickMult", "value": 2 },
+    "duration": 60,
+    "cooldownSec": 300
+  },
+  {
+    "id": "stillglass",
+    "name": "Rite of Stillglass",
+    "desc": "Shatter Prism across the cold: all Veil gains \u00D72 for 60s.",
+    "requiresBiome": "frostfire",
+    "cost": { "res": "prism", "seconds": 120, "min": 15 },
+    "effect": { "type": "veilMult", "value": 2 },
+    "duration": 60,
+    "cooldownSec": 600
+  },
+  {
+    "id": "dawnfire",
+    "name": "Rite of Dawnfire",
+    "desc": "Burn Dreamglass at the summit: fusion engines \u00D71.5 output for 60s.",
+    "requiresBiome": "mirrormere",
+    "cost": { "res": "dreamglass", "seconds": 90, "min": 8 },
+    "effect": { "type": "fusionBoost", "value": 1.5 },
+    "duration": 60,
+    "cooldownSec": 900
+  },
+  {
+    "id": "stormbell",
+    "name": "The Storm Bell",
+    "desc": "Ring the bell won in the Tempest: a Bloom Event answers at once.",
+    "requiresTrial": "tempest",
+    "cost": { "res": "echo", "seconds": 60, "min": 50 },
+    "effect": { "type": "summonEvent", "value": 1 },
+    "duration": 0,
+    "cooldownSec": 600
+  }
+]

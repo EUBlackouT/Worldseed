@@ -1,0 +1,62 @@
+[
+  {
+    "id": "steamburst",
+    "pair": ["dew_rain", "ember_surge"],
+    "name": "STEAMBURST",
+    "desc": "Rain meets the roaring forges \u2014 the terrarium fills with golden steam. ALL production \u00D76!",
+    "effects": [{ "type": "automationMult", "value": 6 }],
+    "duration": 30
+  },
+  {
+    "id": "great_bargain",
+    "pair": ["echo_whisper", "loomsong"],
+    "name": "THE GREAT BARGAIN",
+    "desc": "Whisper and song agree on a price: upgrades cost HALF while it holds!",
+    "effects": [{ "type": "costDiscount", "value": 0.5 }],
+    "duration": 60
+  },
+  {
+    "id": "mistlight",
+    "pair": ["dew_rain", "aurora_veil"],
+    "name": "MISTLIGHT",
+    "desc": "Rain falls through the aurora and comes down glowing. Dew \u00D74 and all Veil gains \u00D73!",
+    "effects": [
+      { "type": "dewMult", "value": 4 },
+      { "type": "veilMult", "value": 3 }
+    ],
+    "duration": 40
+  },
+  {
+    "id": "solar_forge",
+    "pair": ["ember_surge", "fusion_overdrive"],
+    "name": "SOLAR FORGE",
+    "desc": "The engines drink the surge whole: fusion output DOUBLED with no input drain!",
+    "effects": [
+      { "type": "fusionFree", "value": 1 },
+      { "type": "fusionBoost", "value": 2 }
+    ],
+    "duration": 30
+  },
+  {
+    "id": "crownfire",
+    "pair": ["thunder_bloom", "dawnlight_chorus"],
+    "name": "CROWNFIRE",
+    "desc": "Lightning crowns the double dawn. +50% crit chance and all Crown gains \u00D74!",
+    "effects": [
+      { "type": "critChance", "value": 0.5 },
+      { "type": "crownMult", "value": 4 }
+    ],
+    "duration": 30
+  },
+  {
+    "id": "stormforge",
+    "pair": ["ember_surge", "thunder_bloom"],
+    "name": "STORMFORGE",
+    "desc": "The forges catch the storm's rhythm. ALL production \u00D73 and +35% crit chance!",
+    "effects": [
+      { "type": "automationMult", "value": 3 },
+      { "type": "critChance", "value": 0.35 }
+    ],
+    "duration": 35
+  }
+]

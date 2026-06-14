@@ -1,0 +1,73 @@
+[
+  {
+    "id": "spark_cache",
+    "name": "Hidden Spark Cache",
+    "flavor": "The last universe left a warmth in the soil.",
+    "summary": "Begin with 350 Spark.",
+    "spark": 350
+  },
+  {
+    "id": "dew_jar",
+    "name": "Condensed Dew Jar",
+    "flavor": "Glassreef mist, bottled between runs.",
+    "summary": "Begin with 50 Dew.",
+    "dew": 50
+  },
+  {
+    "id": "kindled_ember",
+    "name": "Kindled Ember",
+    "flavor": "The forges remember your last visit.",
+    "summary": "Begin with 35 Ember.",
+    "ember": 35
+  },
+  {
+    "id": "moth_letter",
+    "name": "Moth Letter",
+    "flavor": "A folded whisper from the library stacks.",
+    "summary": "Begin with 20 Echo.",
+    "echo": 20
+  },
+  {
+    "id": "sproutling_echo",
+    "name": "Sproutling Echo",
+    "flavor": "One helper stayed behind when the world dissolved.",
+    "summary": "Begin with 1 Sproutling already humming.",
+    "sproutling": 1
+  },
+  {
+    "id": "tender_memory",
+    "name": "Tender Memory",
+    "flavor": "Your fingers remember the rhythm.",
+    "summary": "Begin with Tender Touch already purchased.",
+    "upgrade": "tender_touch"
+  },
+  {
+    "id": "early_bloom",
+    "name": "Early Bloom",
+    "flavor": "The sky is restless tonight.",
+    "summary": "First Bloom Event arrives in ~30 seconds.",
+    "earlyBloom": true
+  },
+  {
+    "id": "lucky_dawn",
+    "name": "Lucky Dawn",
+    "flavor": "The first minutes crackle with promise.",
+    "summary": "+12% crit chance for the first 4 minutes.",
+    "critBuffSec": 240,
+    "critBuffAdd": 0.12
+  },
+  {
+    "id": "root_bounty",
+    "name": "Root Bounty",
+    "flavor": "Verdant roots dug deeper before the reset.",
+    "summary": "Verdant Cradle begins at level 3.",
+    "verdantLevel": 3
+  },
+  {
+    "id": "star_dust_mote",
+    "name": "Stardust Mote",
+    "flavor": "A grain of the last ascension lingers on the seed.",
+    "summary": "+8% Stardust from this run's Ascension.",
+    "stardustRunMult": 1.08
+  }
+]
